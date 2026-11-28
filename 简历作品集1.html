@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>杨钰婷 · 简历作品集</title>
+    <title>杨钰婷 · 新媒体运营作品集</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         * {
-            font-family: 'Noto Sans SC', sans-serif;
+            font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
         }
         .font-mono {
             font-family: 'JetBrains Mono', monospace !important;
+        }
+        html {
+            scroll-behavior: smooth;
         }
         body {
             background-color: #050505;
@@ -27,7 +30,7 @@
             opacity: 0.7;
             filter: blur(4px);
             pointer-events: none;
-            z-index: 50;
+            z-index: 60;
             mix-blend-mode: screen;
             transition: transform 0.3s ease;
             transform: translate(-50%, -50%);
@@ -66,7 +69,7 @@
             background: rgba(218, 32, 90, 0.4);
             transform: scale(1.05);
         }
-        /* 作品卡片新样式 */
+        /* 作品卡片 */
         .work-card {
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -139,7 +142,6 @@
             margin-right: 0.5rem;
             margin-bottom: 0.5rem;
         }
-        /* 图片加载占位 */
         .img-placeholder {
             background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
             display: flex;
@@ -148,6 +150,144 @@
             color: #666;
             font-size: 0.875rem;
         }
+
+        /* ===== 新增：顶部导航 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+        .nav-link {
+            position: relative;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.2s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: #DA205A;
+            transition: width 0.25s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #fff;
+        }
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ===== 新增：滚动入场动效 ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== 新增：作品筛选按钮 ===== */
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.04);
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .filter-btn:hover {
+            border-color: rgba(218, 32, 90, 0.5);
+            color: #fff;
+        }
+        .filter-btn.active {
+            background: #DA205A;
+            border-color: #DA205A;
+            color: #fff;
+        }
+
+        /* ===== 新增：回到顶部 ===== */
+        #backToTop {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(218, 32, 90, 0.9);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 30;
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(218, 32, 90, 0.35);
+        }
+        #backToTop.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* ===== 新增：联系卡片点击复制反馈 ===== */
+        .contact-copy {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .contact-copy:hover {
+            border-color: rgba(218, 32, 90, 0.4);
+            color: #fff;
+        }
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 3rem;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(20, 20, 20, 0.95);
+            border: 1px solid rgba(218, 32, 90, 0.4);
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-family: 'JetBrains Mono', monospace;
+            z-index: 70;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 移动端菜单 */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .mobile-menu.open {
+            max-height: 300px;
+        }
     </style>
 </head>
 <body class="min-h-screen relative">
@@ -155,8 +295,36 @@
     <!-- 霓虹光标 -->
     <div class="neon-cursor hidden md:block" id="cursor"></div>
 
+    <!-- ===== 顶部导航 ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#hero" class="font-mono font-bold text-lg text-white tracking-wider">
+                YYT<span class="text-[#DA205A]">.Portfolio</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 font-mono text-sm">
+                <a href="#hero" class="nav-link active" data-section="hero">首页</a>
+                <a href="#about" class="nav-link" data-section="about">关于我</a>
+                <a href="#works" class="nav-link" data-section="works">作品展示</a>
+                <a href="#contact" class="nav-link" data-section="contact">联系我</a>
+            </div>
+            <button id="menuBtn" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5">
+                <span class="w-6 h-0.5 bg-white transition-all"></span>
+                <span class="w-6 h-0.5 bg-white transition-all"></span>
+                <span class="w-6 h-0.5 bg-white transition-all"></span>
+            </button>
+        </div>
+        <div class="mobile-menu md:hidden px-6" id="mobileMenu">
+            <div class="flex flex-col gap-4 py-4 font-mono text-sm border-t border-white/10">
+                <a href="#hero" class="nav-link" data-section="hero">首页</a>
+                <a href="#about" class="nav-link" data-section="about">关于我</a>
+                <a href="#works" class="nav-link" data-section="works">作品展示</a>
+                <a href="#contact" class="nav-link" data-section="contact">联系我</a>
+            </div>
+        </div>
+    </nav>
+
     <!-- Hero 区域 -->
-    <div class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
         <canvas id="particleCanvas" class="absolute inset-0 w-full h-full" style="opacity: 1;"></canvas>
         <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
             <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-4 drop-shadow-2xl">
@@ -170,6 +338,10 @@
                 <span class="px-4 py-2 rounded-full border border-white/10 bg-white/5">💼 求职中</span>
                 <span class="px-4 py-2 rounded-full border border-white/10 bg-white/5">🎯 期望薪资 4-5K</span>
             </div>
+            <div class="mt-10 flex justify-center gap-4 flex-wrap">
+                <a href="#works" class="px-6 py-3 rounded-lg font-mono text-sm bg-[#DA205A] text-white hover:opacity-90 transition-opacity">查看作品</a>
+                <a href="#contact" class="px-6 py-3 rounded-lg font-mono text-sm border border-white/20 text-white hover:border-[#DA205A] transition-colors">联系我</a>
+            </div>
         </div>
         <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
             <svg class="w-6 h-6 text-[#DA205A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -179,21 +351,21 @@
     </div>
 
     <!-- About 区域 -->
-    <section class="py-20 px-6 max-w-6xl mx-auto">
+    <section id="about" class="py-20 px-6 max-w-6xl mx-auto">
         <div class="grid md:grid-cols-2 gap-12">
             <!-- 左侧个人资料 -->
-            <div class="md:sticky md:top-20 h-fit">
+            <div class="md:sticky md:top-20 h-fit reveal">
                 <div class="glass-panel rounded-2xl p-8 shadow-lg">
                     <h2 class="text-2xl font-bold mb-6 text-white">About Me</h2>
-                    
+
                     <div class="space-y-3 text-gray-300 font-mono text-sm mb-6">
                         <p class="flex items-center gap-2">👤 <span>杨钰婷 / 女 / 21岁</span></p>
                         <p class="flex items-center gap-2">🎓 <span>吉利学院 · 网络与新媒体专业</span></p>
                         <p class="flex items-center gap-2">📈 <span>专业排名 · 前20% / 本科在读</span></p>
                         <p class="flex items-center gap-2">📍 <span>求职意向 · 成都 · 新媒体运营</span></p>
-                        <p class="flex items-center gap-2">📞 <span>15198203609</span></p>
-                        <p class="flex items-center gap-2">📧 <span>2142292389@qq.com</span></p>
-                        <p class="flex items-center gap-2">💬 <span>微信 · Poundba-yyt</span></p>
+                        <p class="contact-copy flex items-center gap-2" onclick="copyText('15198203609', '手机号已复制')">📞 <span>15198203609 <span class="text-xs text-gray-500">（点击复制）</span></span></p>
+                        <p class="contact-copy flex items-center gap-2" onclick="copyText('2142292389@qq.com', '邮箱已复制')">📧 <span>2142292389@qq.com <span class="text-xs text-gray-500">（点击复制）</span></span></p>
+                        <p class="contact-copy flex items-center gap-2" onclick="copyText('Poundba-yyt', '微信号已复制')">💬 <span>微信 · Poundba-yyt <span class="text-xs text-gray-500">（点击复制）</span></span></p>
                     </div>
 
                     <div class="mb-6">
@@ -232,7 +404,7 @@
             <!-- 右侧经历 -->
             <div class="space-y-8">
                 <!-- 教育经历 -->
-                <div>
+                <div class="reveal">
                     <h3 class="text-xl font-bold mb-4 text-[#DA205A] flex items-center gap-2">
                         <span class="w-2 h-2 bg-[#DA205A] rounded-full"></span>
                         教育经历
@@ -249,7 +421,7 @@
                 </div>
 
                 <!-- 工作经历 -->
-                <div>
+                <div class="reveal">
                     <h3 class="text-xl font-bold mb-4 text-[#DA205A] flex items-center gap-2">
                         <span class="w-2 h-2 bg-[#DA205A] rounded-full"></span>
                         工作/实习经历
@@ -279,7 +451,7 @@
                 </div>
 
                 <!-- 志愿者经历 -->
-                <div>
+                <div class="reveal">
                     <h3 class="text-xl font-bold mb-4 text-[#DA205A] flex items-center gap-2">
                         <span class="w-2 h-2 bg-[#DA205A] rounded-full"></span>
                         志愿者经历
@@ -298,7 +470,7 @@
 
     <!-- 作品展示区域 -->
     <section class="py-20 px-6 max-w-7xl mx-auto" id="works">
-        <div class="text-center mb-12">
+        <div class="text-center mb-12 reveal">
             <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">
                 Featured Works · <span class="text-[#DA205A]">作品展示</span>
             </h2>
@@ -308,9 +480,50 @@
             </p>
         </div>
 
+        <!-- 筛选按钮 -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10 reveal" id="filterBar">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="公众号以及视频运营">公众号/视频运营</button>
+            <button class="filter-btn" data-filter="视觉设计">视觉设计</button>
+            <button class="filter-btn" data-filter="多平台运营">多平台运营</button>
+            <button class="filter-btn" data-filter="品牌运营">品牌运营</button>
+            <button class="filter-btn" data-filter="活动策划">活动策划</button>
+        </div>
+
         <!-- 作品网格 -->
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="worksGrid">
-            <!-- 作品卡片将通过 JS 动态生成 -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="worksGrid"></div>
+    </section>
+
+    <!-- 联系区域 -->
+    <section id="contact" class="py-20 px-6 max-w-4xl mx-auto">
+        <div class="glass-panel rounded-2xl p-8 md:p-12 text-center reveal">
+            <h2 class="text-3xl font-bold mb-4 text-white">
+                Contact · <span class="text-[#DA205A]">联系我</span>
+            </h2>
+            <p class="text-gray-400 font-mono text-sm mb-8 max-w-xl mx-auto leading-relaxed">
+                正在寻找新媒体运营、内容编辑相关岗位机会，欢迎通过以下方式联系，
+                <br>成都地区可随时到岗面试。
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 mb-8">
+                <div class="glass-panel rounded-xl p-5 contact-copy" onclick="copyText('15198203609', '手机号已复制')">
+                    <div class="text-2xl mb-2">📞</div>
+                    <div class="text-xs text-gray-500 font-mono mb-1">电话</div>
+                    <div class="text-sm text-white font-mono">15198203609</div>
+                </div>
+                <div class="glass-panel rounded-xl p-5 contact-copy" onclick="copyText('2142292389@qq.com', '邮箱已复制')">
+                    <div class="text-2xl mb-2">📧</div>
+                    <div class="text-xs text-gray-500 font-mono mb-1">邮箱</div>
+                    <div class="text-sm text-white font-mono break-all">2142292389@qq.com</div>
+                </div>
+                <div class="glass-panel rounded-xl p-5 contact-copy" onclick="copyText('Poundba-yyt', '微信号已复制')">
+                    <div class="text-2xl mb-2">💬</div>
+                    <div class="text-xs text-gray-500 font-mono mb-1">微信</div>
+                    <div class="text-sm text-white font-mono">Poundba-yyt</div>
+                </div>
+            </div>
+            <a href="mailto:2142292389@qq.com" class="inline-block px-8 py-3 rounded-lg font-mono text-sm bg-[#DA205A] text-white hover:opacity-90 transition-opacity">
+                发送邮件联系 →
+            </a>
         </div>
     </section>
 
@@ -320,6 +533,16 @@
             <div id="modalContent"></div>
         </div>
     </div>
+
+    <!-- 回到顶部按钮 -->
+    <button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="回到顶部">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <!-- 复制提示 -->
+    <div class="toast" id="toast"></div>
 
     <!-- 页脚 -->
     <footer class="py-10 text-center text-gray-500 font-mono text-sm border-t border-white/5">
@@ -427,11 +650,22 @@
             }
         ];
 
+        let currentFilter = 'all';
+
         // 渲染作品卡片
         function renderWorks() {
             const grid = document.getElementById('worksGrid');
-            grid.innerHTML = worksData.map(work => `
-                <div class="work-card glass-panel rounded-2xl overflow-hidden cursor-pointer group relative" onclick="openModal(${work.id})">
+            const list = currentFilter === 'all'
+                ? worksData
+                : worksData.filter(w => w.category === currentFilter);
+
+            if (list.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center text-gray-500 font-mono py-16">该分类下暂无作品</div>';
+                return;
+            }
+
+            grid.innerHTML = list.map(work => `
+                <div class="work-card glass-panel rounded-2xl overflow-hidden cursor-pointer group relative reveal visible" onclick="openModal(${work.id})">
                     ${work.isNew ? '<span class="tag-new">NEW</span>' : ''}
                     <div class="work-image-container h-56">
                         <img src="${work.cover}" alt="${work.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.parentElement.classList.add('img-placeholder'); this.style.display='none'; this.parentElement.innerHTML='<span>图片加载失败</span>';">
@@ -464,6 +698,16 @@
             `).join('');
         }
 
+        // 筛选逻辑
+        document.getElementById('filterBar').addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderWorks();
+        });
+
         // 打开模态框
         function openModal(id) {
             const work = worksData.find(w => w.id === id);
@@ -471,7 +715,7 @@
 
             const modal = document.getElementById('modal');
             const content = document.getElementById('modalContent');
-            
+
             content.innerHTML = `
                 <div class="relative">
                     <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
@@ -485,11 +729,10 @@
                             <span class="text-gray-400 font-mono text-sm">${work.period}</span>
                             ${work.isNew ? '<span class="px-3 py-1 rounded-full bg-[#DA205A] text-white text-sm font-mono">最新项目</span>' : ''}
                         </div>
-                        
+
                         <h3 class="text-2xl md:text-3xl font-bold mb-4" style="color: ${work.color}">${work.title}</h3>
                         <p class="text-gray-300 font-mono text-sm mb-6 leading-relaxed">${work.desc}</p>
-                        
-                        <!-- 数据表现 -->
+
                         <div class="grid grid-cols-4 gap-4 mb-8 p-4 rounded-xl bg-white/5 border border-white/10">
                             <div class="text-center">
                                 <div class="text-2xl font-bold text-white mb-1">${work.stats.read}</div>
@@ -509,7 +752,6 @@
                             </div>
                         </div>
 
-                        <!-- 核心成果 -->
                         <div class="mb-6">
                             <h4 class="text-white font-semibold mb-3 flex items-center gap-2">
                                 <span class="w-1 h-4 rounded-full" style="background: ${work.color}"></span>
@@ -520,7 +762,6 @@
                             </ul>
                         </div>
 
-                        <!-- 使用工具 -->
                         <div class="mb-8">
                             <h4 class="text-white font-semibold mb-3 flex items-center gap-2">
                                 <span class="w-1 h-4 bg-gray-500 rounded-full"></span>
@@ -531,9 +772,8 @@
                             </div>
                         </div>
 
-                        <!-- 操作按钮 -->
-                        <div class="flex gap-4">
-                            ${work.link ? `<a href="${work.link}" target="_blank" class="flex-1 px-6 py-3 rounded-lg text-center font-mono text-sm transition-all hover:opacity-90" style="background: ${work.color}; color: white;">查看项目链接 →</a>` : '<button disabled class="flex-1 px-6 py-3 rounded-lg text-center font-mono text-sm bg-gray-700 text-gray-400 cursor-not-allowed">暂无链接</button>'}
+                        <div class="flex gap-4 flex-wrap">
+                            ${work.link ? `<a href="${work.link}" target="_blank" rel="noopener" class="flex-1 min-w-[160px] px-6 py-3 rounded-lg text-center font-mono text-sm transition-all hover:opacity-90" style="background: ${work.color}; color: white;">查看项目链接 →</a>` : '<button disabled class="flex-1 min-w-[160px] px-6 py-3 rounded-lg text-center font-mono text-sm bg-gray-700 text-gray-400 cursor-not-allowed">暂无链接</button>'}
                             <button onclick="closeModal()" class="px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-sm transition-colors">关闭</button>
                         </div>
                     </div>
@@ -552,6 +792,35 @@
                 modal.classList.remove('flex');
                 document.body.style.overflow = '';
             }
+        }
+
+        // 复制文本
+        function copyText(text, message) {
+            const done = () => showToast(message);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+        }
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
         }
 
         // 初始化渲染
@@ -577,6 +846,47 @@
             requestAnimationFrame(animateCursor);
         }
         animateCursor();
+
+        // ===== 导航：滚动变色 + 高亮当前区块 =====
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = ['hero', 'about', 'works', 'contact'].map(id => document.getElementById(id));
+
+        function onScroll() {
+            const y = window.scrollY;
+            navbar.classList.toggle('scrolled', y > 40);
+
+            // 回到顶部按钮
+            document.getElementById('backToTop').classList.toggle('show', y > 500);
+
+            // 高亮当前 section
+            let current = 'hero';
+            sections.forEach(sec => {
+                if (sec && sec.offsetTop - 120 <= y) current = sec.id;
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.section === current);
+            });
+        }
+        window.addEventListener('scroll', onScroll);
+        onScroll();
+
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+        // ===== 滚动入场动效 =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
         // Canvas 3D 粒子动画
         const canvas = document.getElementById('particleCanvas');
